@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3]
+
+Security release. Pull the new images, or install the new offline pack on Logstash 9.5.7 / 8.19.26.
+
+- The container images are built on Logstash 9.5.7 and 8.19.26, which fix CVE-2026-114938 ("Java4Shell"), a heap overflow in the HotSpot AVX-512 Base64 intrinsic on x86-64 CPUs with AVX512_VBMI. Both versions still bundle JDK 21.0.13 (Temurin 21.0.13+9), which is affected; the Logstash launcher instead starts the JVM with `-XX:-UseBASE64Intrinsics`, which disables the intrinsic. It adds the flag after `jvm.options` and `LS_JAVA_OPTS`, so the image's JVM options and typical `LS_JAVA_OPTS` values don't turn the intrinsic back on. Don't pass `-XX:+UseBASE64Intrinsics`. The 1.0.2 images (Logstash 9.5.6 / 8.19.24) are affected and should be replaced. The image tags are now `1.0.3-logstash-9.5.7` and `1.0.3-logstash-8.19.26`. If you install the plugin on your own Logstash, upgrade Logstash itself to 9.5.7 / 8.19.26.
+- CI and the offline packs target Logstash 8.19.26 and 9.5.7.
+
 ## [1.0.2]
 
 Security release. Pull the new images, or install the new offline pack on Logstash 9.5.6 / 8.19.24.
