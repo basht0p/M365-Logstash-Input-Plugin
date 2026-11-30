@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.logstash.plugins</groupId>
   <artifactId>logstash-input-microsoft365-jars</artifactId>
-  <version>1.0.2</version>
+  <version>1.0.3</version>
   <!-- msal4j 1.22.0 resolves Jackson 2.18.1; pin the patched 2.18 line. -->
   <dependencyManagement>
     <dependencies>
